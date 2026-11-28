@@ -11,3 +11,6 @@ sessions/
 .vercel
 PROMPT.md
 .env.local
+docs/video/clips/*
+!docs/video/clips/.gitkeep
+docs/video/*.mp4
