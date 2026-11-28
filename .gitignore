@@ -10,3 +10,4 @@ sessions/
 .DS_Store
 .vercel
 PROMPT.md
+.env.local
