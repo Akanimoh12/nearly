@@ -1,0 +1,5 @@
+{
+  "buildCommand": "sh scripts/vercel-build.sh",
+  "installCommand": "npm install",
+  "framework": null
+}

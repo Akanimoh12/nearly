@@ -14,7 +14,8 @@ export interface User {
   location?: { lat: number; lng: number; at: number }
 }
 
-const DIR = new URL('../../data/', import.meta.url)
+// Vercel's filesystem is read-only except /tmp, and /tmp is per instance (not durable).
+const DIR = process.env.VERCEL ? new URL('file:///tmp/nearly/') : new URL('../../data/', import.meta.url)
 const FILE = new URL('store.json', DIR)
 let users: Record<string, User> = {}
 if (existsSync(FILE)) users = JSON.parse(readFileSync(FILE, 'utf8'))

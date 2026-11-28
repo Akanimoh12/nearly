@@ -45,7 +45,7 @@ async function screen(u: User) {
   return view(u)
 }
 
-const server = createServer(async (req, res) => {
+export async function handler(req: IncomingMessage, res: ServerResponse) {
   const url = new URL(req.url ?? '/', cfg.publicUrl)
   const p = url.pathname
   try {
@@ -120,11 +120,14 @@ const server = createServer(async (req, res) => {
     console.error(p, e)
     send(res, e.status ?? 500, { error: String(e?.message ?? e) })
   }
-})
+}
 
-server.listen(cfg.port, '0.0.0.0', () => {
-  console.log(`Nearly server on :${cfg.port} · pair page ${cfg.publicUrl}/pair${cfg.demo ? ' · DEMO on' : ''}`)
-  reconnectAll(allUsers())
-})
-// Background re-plan so the "late" screen is ready the moment the glasses poll.
-setInterval(() => allUsers().forEach((u) => refresh(u).catch(() => {})), cfg.checkEveryMs)
+// On Vercel the platform calls handler() per request (see server/src/vercel.ts); no port, no background loop.
+if (!process.env.VERCEL) {
+  createServer(handler).listen(cfg.port, '0.0.0.0', () => {
+    console.log(`Nearly server on :${cfg.port} · pair page ${cfg.publicUrl}/pair${cfg.demo ? ' · DEMO on' : ''}`)
+    reconnectAll(allUsers())
+  })
+  // Background re-plan so the "late" screen is ready the moment the glasses poll.
+  setInterval(() => allUsers().forEach((u) => refresh(u).catch(() => {})), cfg.checkEveryMs)
+}
