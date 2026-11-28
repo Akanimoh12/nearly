@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+glasses/.env
+*.env.local
+data/*.json
+*.session
+sessions/
+*.ehpk
+.DS_Store
+.vercel
+PROMPT.md

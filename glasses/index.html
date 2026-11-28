@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
+    <title>Nearly</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #111111; color: #F3F1EC; font: 16px/1.45 -apple-system, system-ui, sans-serif; touch-action: manipulation; -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
+      main { max-width: 420px; margin: 0 auto; padding: 28px 20px; display: flex; flex-direction: column; gap: 14px; }
+      h1 { font-size: 40px; line-height: 0.95; letter-spacing: -0.04em; margin: 0; font-weight: 900; }
+      .card { background: #1C1B19; border-radius: 22px; padding: 16px; }
+      .muted { color: #A8A49C; font-size: 14px; }
+      .code { font-size: 40px; font-weight: 900; letter-spacing: 0.08em; color: #C6F432; }
+      button { font: inherit; font-weight: 600; min-height: 48px; border-radius: 999px; border: none; background: #C6F432; color: #111; }
+      pre { white-space: pre-wrap; margin: 0; font: 14px/1.4 ui-monospace, monospace; color: #43F57E; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Nearly</h1>
+      <div class="card"><div class="muted">On the glasses now</div><pre id="mirror">Connecting…</pre></div>
+      <div class="card" id="pair"><div class="muted">Settings and who gets told</div><div class="code" id="code"></div><div class="muted" id="where"></div><button id="reopen" style="margin-top:10px;width:100%">Edit settings (new code)</button></div>
+      <div class="muted" id="status"></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "nearly",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["server", "glasses"],
+  "scripts": {
+    "dev": "npm run dev -w server & npm run dev -w glasses",
+    "dev:server": "npm run dev -w server",
+    "dev:glasses": "npm run dev -w glasses",
+    "sim": "npm run simulate -w glasses",
+    "pack": "npm run pack -w glasses",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w glasses"
+  }
+}
